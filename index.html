@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr" data-page="connexion">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co https://nominatim.openstreetmap.org https://data.geopf.fr; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#bf2426">
+  <script src="js/affichage.js"></script>
+  <!-- Tous les fichiers de la page annoncés dès le début : ils se téléchargent en même temps
+       (sinon le navigateur les découvre un par un). Liste à tenir à jour avec les imports. -->
+  <link rel="preload" href="css/style.css" as="style">
+  <link rel="preload" href="vendor/supabase/supabase.js" as="script">
+  <link rel="modulepreload" href="js/connexion.js">
+  <link rel="modulepreload" href="js/commun.js">
+  <link rel="modulepreload" href="js/config.js">
+  <title>Connexion — Carte des maraudes</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icone-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/supabase/supabase.js"></script>
+  <script type="module" src="js/connexion.js"></script>
+</head>
+<body>
+  <main class="page-connexion">
+    <div class="boite">
+      <img class="logo" src="icons/logo.png" alt="">
+      <h1 id="titre">Carte des maraudes</h1>
+
+      <div id="message" class="message" hidden></div>
+      <p id="bandeau-invitation" class="message ok" hidden>✉ Invitation de l'association : créez votre compte
+        (ou connectez-vous si vous en avez déjà un), il sera activé directement.</p>
+
+      <!-- Configuration manquante -->
+      <div id="vue-config" hidden>
+        <p class="message erreur">L'application n'est pas encore reliée à sa base de données
+          (fichier <code>js/config.js</code> à compléter).</p>
+      </div>
+
+      <!-- Connexion -->
+      <form id="vue-connexion" hidden>
+        <label for="c-email">E-mail</label>
+        <input id="c-email" type="email" autocomplete="username" required>
+        <label for="c-mdp">Mot de passe</label>
+        <input id="c-mdp" type="password" autocomplete="current-password" required>
+        <button type="submit">Se connecter</button>
+        <div class="rangee-boutons">
+          <button type="button" class="lien" data-vue="vue-inscription">Créer un compte</button>
+          <button type="button" class="lien" data-vue="vue-oubli">Mot de passe oublié</button>
+        </div>
+      </form>
+
+      <!-- Inscription -->
+      <form id="vue-inscription" hidden>
+        <p class="doux" id="texte-inscription">Votre compte devra être activé par un administrateur avant de voir la carte.</p>
+        <label for="i-prenom">Prénom</label>
+        <input id="i-prenom" type="text" maxlength="30" autocomplete="given-name" required>
+        <label for="i-nom">Nom</label>
+        <input id="i-nom" type="text" maxlength="30" autocomplete="family-name" required>
+        <p class="aide">Pour savoir qui fait chaque signalement. Seuls les coordinateurs et administrateurs les voient.</p>
+        <label for="i-email">E-mail</label>
+        <input id="i-email" type="email" autocomplete="username" required>
+        <label for="i-mdp">Mot de passe (8 caractères minimum)</label>
+        <input id="i-mdp" type="password" minlength="8" autocomplete="new-password" required>
+        <button type="submit">Créer mon compte</button>
+        <div class="rangee-boutons">
+          <button type="button" class="lien" data-vue="vue-connexion">J'ai déjà un compte</button>
+        </div>
+      </form>
+
+      <!-- Mot de passe oublié -->
+      <form id="vue-oubli" hidden>
+        <p class="doux">Indiquez votre e-mail : vous recevrez un lien pour choisir un nouveau mot de passe.</p>
+        <label for="o-email">E-mail</label>
+        <input id="o-email" type="email" autocomplete="username" required>
+        <button type="submit">Envoyer le lien</button>
+        <div class="rangee-boutons">
+          <button type="button" class="lien" data-vue="vue-connexion">Retour</button>
+        </div>
+      </form>
+
+      <!-- Nouveau mot de passe (après clic sur le lien reçu) -->
+      <form id="vue-nouveau-mdp" hidden>
+        <label for="n-mdp">Nouveau mot de passe (8 caractères minimum)</label>
+        <input id="n-mdp" type="password" minlength="8" autocomplete="new-password" required>
+        <button type="submit">Enregistrer</button>
+      </form>
+
+      <!-- Compte connecté mais pas encore actif -->
+      <div id="vue-attente" hidden>
+        <p id="texte-attente"></p>
+        <div class="rangee-boutons">
+          <button type="button" id="btn-reverifier">Vérifier à nouveau</button>
+          <button type="button" class="secondaire" id="btn-deconnexion">Se déconnecter</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
