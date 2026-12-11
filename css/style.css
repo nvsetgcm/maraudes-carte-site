@@ -1,0 +1,960 @@
+/* =====================================================================
+   Carte des maraudes — styles (mobile d'abord)
+   ===================================================================== */
+/* Couleurs inspirées de l'Ordre de Malte : rouge de l'écusson, blanc, gris anthracite */
+:root {
+  --primaire: #bf2426;        /* rouge de l'écusson */
+  --primaire-fonce: #9a1c1e;
+  --primaire-clair: #fbeaea;
+  --anthracite: #2b2b2b;
+  --fond: #f6f5f3;
+  --carte: #ffffff;
+  --texte: #1f1f1f;
+  --texte-doux: #5f5f5f;
+  --bord: #e2dfdb;
+  --vert: #2e7d32;
+  --orange: #e46c0a;
+  --gris: #7a828e;
+  --rouge: #c62828;
+  --bleu-attente: #1e88e5;
+  --ombre: 0 4px 18px rgba(20, 30, 50, .18);
+  --rayon: 12px;
+  --haut-entete: 56px;
+  font-size: 16px;
+}
+/* Taille du texte choisie dans le menu (tout est en rem : tout suit) */
+html[data-taille-texte=grande] { font-size: 18px; }
+html[data-taille-texte=tres-grande] { font-size: 20px; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texte);
+  background: var(--fond);
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] { display: none !important; }
+h1, h2, h3 { margin: 0 0 .5rem; line-height: 1.2; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: 1rem; }
+p { margin: .4rem 0; }
+a { color: var(--primaire); }
+small, .doux { color: var(--texte-doux); }
+
+/* ---------- Boutons ---------- */
+button, .bouton {
+  font: inherit;
+  border: 0;
+  border-radius: 10px;
+  padding: .7rem 1rem;
+  min-height: 44px;
+  background: var(--primaire);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+}
+button:hover, .bouton:hover { background: var(--primaire-fonce); }
+button:disabled { opacity: .55; cursor: default; }
+button.secondaire, .bouton.secondaire { background: var(--primaire-clair); color: var(--primaire-fonce); }
+button.secondaire:hover { background: #f5d6d6; }
+/* action destructrice : contour, pour la distinguer des boutons principaux rouges */
+button.danger { background: #fff; color: var(--primaire-fonce); border: 2px solid var(--primaire); }
+button.danger:hover { background: var(--primaire-clair); }
+button.succes { background: var(--vert); }
+button.lien { background: none; color: var(--primaire); padding: .3rem; min-height: 0; font-weight: 500; text-decoration: underline; }
+button.icone { width: 44px; padding: 0; background: transparent; color: inherit; font-size: 1.3rem; }
+button.icone:hover { background: var(--fond); }
+.rangee-boutons { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .8rem; }
+.rangee-boutons > * { flex: 1 1 auto; }
+.liens-guides { display: flex; flex-direction: column; gap: .5rem; }
+.liens-guides > a { justify-content: flex-start; }
+
+/* ---------- Formulaires ---------- */
+label { display: block; font-weight: 600; margin: .8rem 0 .3rem; }
+/* choix (cases, boutons radio) : toute la ligne se touche, 44 px de haut au moins */
+label.inline { display: flex; align-items: center; gap: .6rem; font-weight: 500; margin: 0; min-height: 44px; padding: .15rem 0; cursor: pointer; }
+input[type=text], input[type=tel], input[type=email], input[type=password], input[type=number], input[type=search], input[type=url],
+input[type=date], input[type=time], textarea, select {
+  width: 100%;
+  font: inherit;
+  padding: .65rem .75rem;
+  border: 1px solid var(--bord);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--texte);
+}
+textarea { min-height: 70px; resize: vertical; }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--primaire); outline-offset: 1px; }
+input[type=checkbox], input[type=radio] { width: 20px; height: 20px; accent-color: var(--primaire); }
+fieldset { border: 1px solid var(--bord); border-radius: 10px; padding: .4rem .8rem .7rem; margin: .8rem 0; }
+legend { font-weight: 600; padding: 0 .3rem; }
+.aide { font-size: .875rem; color: var(--texte-doux); margin-top: .25rem; }
+.grille-cases { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .5rem; }
+.rappel-rgpd {
+  font-size: .875rem; background: #fff8e1; border: 1px solid #f3e0a0; color: #5d4b00;
+  border-radius: 8px; padding: .5rem .7rem; margin: .6rem 0;
+}
+
+/* ---------- Page de connexion ---------- */
+.page-connexion { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.boite {
+  background: var(--carte); border-radius: 16px; box-shadow: var(--ombre);
+  padding: 1.5rem; width: 100%; max-width: 400px;
+}
+.boite h1 { font-size: 1.4rem; text-align: center; }
+.boite .logo { display: block; margin: 0 auto .8rem; height: 84px; width: auto; }
+.boite { border-top: 4px solid var(--primaire); }
+.boite form button[type=submit] { width: 100%; margin-top: 1rem; }
+/* liens « Créer un compte », « Mot de passe oublié »… : faciles à toucher */
+.boite button.lien { min-height: 44px; font-size: 1rem; padding: .5rem .3rem; }
+.afficher-mdp { font-size: .95rem; }
+.message { border-radius: 8px; padding: .6rem .8rem; margin: .8rem 0; font-size: .95rem; }
+.message.info { background: #efedea; color: var(--anthracite); }
+.message.erreur { background: #fdecea; color: #7f1d1d; }
+.message.ok { background: #e8f5e9; color: #1b4d1e; }
+
+/* ---------- Mise en page appli ---------- */
+.entete {
+  position: fixed; inset: 0 0 auto 0; height: var(--haut-entete); z-index: 1000;
+  display: flex; align-items: center; gap: .3rem; padding: 0 .4rem 0 .7rem;
+  background: #fff; color: var(--texte); border-bottom: 3px solid var(--primaire);
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+.logo-entete { height: 34px; width: auto; flex: none; margin-right: .3rem; }
+.entete h1 { font-size: 1.05rem; margin: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pastille {
+  background: #ffe08a; color: #3b2f00; border-radius: 999px; font-size: .875rem;
+  font-weight: 700; padding: .2rem .55rem; white-space: nowrap;
+}
+.pastille.hors-ligne { background: #ffcdd2; color: #6b0f0f; }
+
+#carte { position: fixed; top: calc(var(--haut-entete) + var(--haut-reseau, 0px)); left: 0; right: 0; bottom: 0; z-index: 1; }
+
+/* Hors ligne : bandeau bien visible sous l'en-tête (la carte se décale d'autant) */
+.bandeau-reseau { position: fixed; top: var(--haut-entete); left: 0; right: 0; z-index: 990; background: #6b0f0f; color: #fff;
+  font-weight: 700; font-size: .95rem; text-align: center; padding: .45rem .8rem; }
+button.pastille { min-height: 40px; border: 0; padding: .2rem .7rem; cursor: pointer; }
+button.pastille:hover { background: #ffd65c; }
+.pastille.refus, button.pastille.refus:hover { background: var(--rouge); color: #fff; }
+
+/* Boutons flottants */
+.flottants {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 900;
+  display: flex; gap: .6rem;
+}
+.flottants button { box-shadow: var(--ombre); border-radius: 999px; padding: .8rem 1.4rem; white-space: nowrap; font-size: 1.05rem; }
+/* boutons ronds : une icône et, dessous, un mot qui dit ce qu'ils font */
+.flottants button.rond { flex-direction: column; gap: 0; min-width: 64px; padding: .3rem .55rem; border-radius: 16px;
+  font-size: 1.25rem; line-height: 1.1; }
+.flottants button.rond small { font-size: .68rem; font-weight: 700; }
+
+.bandeau {
+  position: fixed; top: calc(var(--haut-entete) + var(--haut-reseau, 0px) + .6rem); left: .6rem; right: .6rem; z-index: 950;
+  background: var(--anthracite); color: #fff; border-radius: var(--rayon); padding: .7rem .9rem;
+  box-shadow: var(--ombre); font-size: .95rem;
+}
+.bandeau .rangee-boutons { margin-top: .5rem; }
+/* Formulaires de saisie (« Envoyer / Annuler ») et fiche d'une personne (« Passage / Besoin ») :
+   boutons principaux toujours visibles en bas de l'écran pendant qu'on fait défiler
+   (le panneau est la zone qui défile). */
+.panneau form[data-saisie] > .rangee-boutons:last-child, .panneau .barre-bas {
+  /* jusqu'au bord du panneau, par-dessus sa marge du bas */
+  position: sticky; bottom: calc(-1.2rem - env(safe-area-inset-bottom)); z-index: 2;
+  margin: .8rem -1rem 0; padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom));
+  background: var(--carte); border-top: 1px solid var(--bord);
+  flex-wrap: nowrap; /* côte à côte même en très grand texte (le texte passe à la ligne dans le bouton) */
+}
+.panneau form[data-saisie] > .rangee-boutons:last-child > *, .panneau .barre-bas > * { flex: 1 1 0; min-width: 0; }
+.panneau form[data-saisie] > .rangee-boutons:last-child > [type=submit] { flex-grow: 1.6; }
+
+/* ---------- Panneau du bas (bottom sheet) ---------- */
+.voile { position: fixed; inset: 0; background: rgba(10, 20, 35, .35); z-index: 1500; }
+.panneau {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1600;
+  background: var(--carte); border-radius: 18px 18px 0 0; box-shadow: var(--ombre);
+  max-height: 85vh; overflow-y: auto; padding: .5rem 1rem calc(1.2rem + env(safe-area-inset-bottom));
+  animation: monte .18s ease-out;
+}
+@media (min-width: 720px) {
+  .panneau { left: auto; right: 1rem; bottom: 1rem; top: calc(var(--haut-entete) + 1rem);
+             width: 420px; max-height: none; border-radius: 16px; }
+}
+@keyframes monte { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+/* poignée : se glisse vers le bas pour fermer (zone de prise de 120 × 28 px) */
+.panneau .poignee { position: relative; width: 120px; height: 28px; margin: -.3rem auto .3rem; cursor: grab; touch-action: none; }
+.panneau .poignee::before { content: ''; position: absolute; left: 39px; right: 39px; top: 11px; height: 5px; border-radius: 3px; background: var(--bord); }
+@media (min-width: 720px) { .panneau .poignee { display: none; } }
+.panneau .fermer { position: sticky; top: 0; float: right; background: #eef1f5; color: var(--texte); width: 36px; min-height: 36px; padding: 0; border-radius: 50%; }
+
+/* Menu */
+.menu { position: fixed; top: calc(var(--haut-entete) + .3rem); right: .4rem; z-index: 1700;
+        background: var(--carte); border-radius: var(--rayon); box-shadow: var(--ombre); min-width: 240px; padding: .4rem; }
+.menu .qui { padding: .5rem .7rem; border-bottom: 1px solid var(--bord); margin-bottom: .3rem; }
+.menu button, .menu a { display: flex; width: 100%; justify-content: flex-start; background: none; color: var(--texte);
+                        font-weight: 500; padding: .6rem .7rem; border-radius: 8px; text-decoration: none; min-height: 44px; align-items: center; }
+.menu button:hover, .menu a:hover { background: #eef1f5; }
+
+/* ---------- Fiches / listes ---------- */
+.etiquette { display: inline-block; font-size: .875rem; font-weight: 700; border-radius: 999px; padding: .15rem .55rem; color: #fff; }
+.etiquette.vert { background: var(--vert); }
+.etiquette.orange { background: var(--orange); }
+.etiquette.gris { background: var(--gris); }
+.etiquette.rouge { background: var(--rouge); }
+.etiquette.bleu { background: var(--bleu-attente); }
+.etiquette.clair { background: #eef1f5; color: var(--texte); }
+.alerte-urgent { background: #fdecea; color: #7f1d1d; border-radius: 8px; padding: .5rem .7rem; font-weight: 600; margin: .5rem 0; }
+.bloc { margin: .8rem 0; }
+.bloc h3 { font-size: .875rem; text-transform: uppercase; letter-spacing: .04em; color: var(--texte-doux); margin-bottom: .3rem; }
+.texte-libre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.liste { list-style: none; margin: 0; padding: 0; }
+.liste > li { border-bottom: 1px solid var(--bord); padding: .55rem 0; }
+.liste > li:last-child { border-bottom: 0; }
+.vide { color: var(--texte-doux); font-style: italic; padding: .5rem 0; }
+
+.carte-item { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--rayon); padding: .8rem; margin-bottom: .7rem; }
+.carte-item .titre { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; font-weight: 700; }
+.carte-item .meta { font-size: .875rem; color: var(--texte-doux); margin-top: .2rem; }
+.carte-item.selectionne { outline: 3px solid var(--primaire); }
+
+table.diff { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: .4rem; }
+table.diff th, table.diff td { text-align: left; padding: .3rem .4rem; border-bottom: 1px solid var(--bord); vertical-align: top; overflow-wrap: anywhere; }
+table.diff td.avant { color: var(--texte-doux); text-decoration: line-through; }
+table.diff td.apres { color: var(--vert); font-weight: 600; }
+
+/* ---------- Légende ---------- */
+.legende { background: rgba(255,255,255,.95); border-radius: 10px; padding: .4rem .6rem; box-shadow: 0 1px 6px rgba(0,0,0,.2); font-size: .875rem; line-height: 1.6; }
+.legende summary { cursor: pointer; font-weight: 700; min-height: 36px; display: flex; align-items: center; gap: .4rem; list-style: none; }
+.legende summary::-webkit-details-marker { display: none; }
+.legende summary::before { content: '▸'; }
+.legende[open] summary::before { content: '▾'; }
+.legende .puce { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; color: #fff; font-size: 12px; font-weight: 800; border-radius: 50%; margin-right: .35rem; vertical-align: -1px; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+.legende .puce.attente { background: #fff !important; border: 2px dashed var(--bleu-attente); box-shadow: none; }
+
+/* Position de l'utilisateur */
+.ma-position { width: 18px; height: 18px; border-radius: 50%; background: #1e88e5; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(30,136,229,.25); }
+
+/* ---------- Toasts ---------- */
+#toasts { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(5.5rem + env(safe-area-inset-bottom)); z-index: 3000;
+          display: flex; flex-direction: column; gap: .4rem; width: min(92vw, 420px); pointer-events: none; }
+/* panneau ouvert : les messages passent en haut, pour ne jamais cacher ses boutons */
+body:has(#panneau) #toasts { bottom: auto; top: calc(var(--haut-entete) + var(--haut-reseau, 0px) + .5rem); }
+.toast { background: var(--anthracite); color: #fff; padding: .7rem .9rem; border-radius: 10px; box-shadow: var(--ombre); font-size: .95rem; animation: monte .18s ease-out; }
+.toast.erreur { background: var(--rouge); pointer-events: auto; cursor: pointer; display: flex; align-items: flex-start; gap: .6rem; }
+.toast .fermer-toast { margin-left: auto; font-weight: 800; }
+.toast.ok { background: var(--vert); }
+
+/* =====================================================================
+   Interface administrateur
+   ===================================================================== */
+.admin-corps { position: fixed; top: var(--haut-entete); left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; }
+.admin-corps #carte { position: relative; top: 0; flex: 0 0 38vh; }
+.admin-panneau { flex: 1; overflow-y: auto; background: var(--fond); }
+@media (min-width: 900px) {
+  .admin-corps { flex-direction: row; }
+  .admin-corps #carte { flex: 1 1 55%; height: 100%; }
+  .admin-panneau { flex: 0 0 min(520px, 45%); border-left: 1px solid var(--bord); }
+}
+/* onglets toujours visibles : 3 par ligne (coordinateur : 2 × 3) ou 5 par ligne (admin : 2 × 5) ;
+   le libellé passe à la ligne si besoin (aucun caché ni coupé) */
+.onglets { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--carte); border-bottom: 1px solid var(--bord); }
+.onglets button { background: none; color: var(--texte-doux); border-radius: 0; border-bottom: 3px solid transparent;
+  font-weight: 600; font-size: .875rem; line-height: 1.15; padding: .4rem .15rem; min-width: 0; flex-wrap: wrap; gap: .15rem;
+  text-align: center; overflow-wrap: anywhere; }
+.onglets button[aria-selected=true] { color: var(--primaire); border-bottom-color: var(--primaire); }
+.onglets .compteur { background: var(--primaire); color: #fff; border-radius: 999px; font-size: .72rem; padding: .05rem .45rem; }
+.onglets .compteur.alerte, .onglets .compteur.retard { background: #e0a800; color: #1d1d1d; }
+.onglets.cinq-colonnes { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.onglets.cinq-colonnes button { font-size: .8rem; padding: .35rem .1rem; min-height: 48px; }
+.onglets.cinq-colonnes .compteur { font-size: .68rem; padding: .05rem .35rem; }
+/* téléphone : la carte peut être masquée pour laisser la place aux listes */
+.admin-corps.carte-reduite #carte { display: none; }
+@media (min-width: 900px) {
+  #btn-carte { display: none; }
+  .admin-corps.carte-reduite #carte { display: block; }
+}
+#btn-carte[aria-pressed=true] { background: var(--primaire-clair); }
+.contenu-onglet { padding: .8rem; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .6rem; margin-bottom: 1rem; }
+.stat { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--rayon); padding: .7rem; }
+.stat .nombre { font-size: 1.6rem; font-weight: 800; }
+.stat .libelle { font-size: .875rem; color: var(--texte-doux); }
+.ligne-compte { display: grid; grid-template-columns: 1fr auto; gap: .3rem .6rem; align-items: center; }
+.ligne-compte select { width: auto; }
+.barre-recherche { display: flex; gap: .5rem; align-items: center; margin-bottom: .7rem; }
+.barre-recherche input[type=search] { flex: 1; }
+
+/* ---------- Signaler : choix de l'emplacement ---------- */
+.pile-boutons { display: flex; flex-direction: column; gap: .6rem; margin-top: .8rem; }
+.pile-boutons > button { justify-content: flex-start; min-height: 52px; font-size: 1.05rem; }
+.lien-resultat {
+  width: 100%; justify-content: flex-start; text-align: left;
+  background: transparent; color: inherit; font-weight: 500; padding: .6rem .2rem;
+}
+.lien-resultat:hover { background: var(--primaire-clair); }
+.bloc-emplacement { margin-top: .8rem; padding: .6rem .8rem; border-radius: 10px; background: var(--primaire-clair); }
+.bloc-emplacement p { margin: 0; }
+.bloc-emplacement button.lien { min-height: 44px; padding-left: 0; }
+
+/* ---------- À prévoir / passages en attente ---------- */
+.bloc-a-prevoir { margin: .8rem 0; padding: .6rem .8rem; border-radius: 10px; background: #fff6d6; border-left: 5px solid #e0a800; color: #3d2f00; }
+.bloc-a-prevoir h3 { font-size: .9rem; margin: 0 0 .3rem; }
+.bloc-a-prevoir p { margin: 0; }
+.bloc-a-prevoir-rappel { background: #fff6d6; border-radius: 8px; padding: .4rem .6rem; margin: .2rem 0 .4rem; }
+.passage-en-attente .etiquette { margin-left: .4rem; }
+
+/* ---------- Bulle d'aperçu d'un point (toucher) ---------- */
+.bulle-apercu .leaflet-popup-content { margin: 10px 12px; min-width: 230px; font-size: 1rem; line-height: 1.35; }
+.apercu-point { display: grid; gap: .3rem; }
+.apercu-nom { font-size: 1.1rem; overflow-wrap: anywhere; }
+.apercu-etat { color: #555; font-size: .9rem; }
+.apercu-dates { display: grid; gap: .1rem; font-size: .9rem; }
+.apercu-besoins { display: flex; flex-wrap: wrap; gap: .25rem .6rem; font-size: .9rem; }
+.ouvrir-fiche { min-height: 44px; margin-top: .2rem; }
+html.nuit .bulle-apercu .leaflet-popup-content-wrapper, html.nuit .bulle-apercu .leaflet-popup-tip { background: var(--carte); color: var(--texte); }
+html.nuit .apercu-etat { color: #b9bec6; }
+
+/* ---------- Bulles : plusieurs personnes proches (regroupement, vue de loin) ---------- */
+.marqueur-groupe { display: flex; align-items: center; justify-content: center; background: none; border: 0; }
+.groupe-points { --taille-point: 34px; position: relative; display: flex; align-items: center; justify-content: center;
+  box-sizing: border-box; width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; background: #455a64; color: #fff;
+  font-weight: 800; font-size: .95rem; line-height: 1; box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 1px 4px rgba(0,0,0,.4); }
+.groupe-points.groupe-besoin { background: #c62828; }
+.groupe-points .croix-soin { top: -7px; right: -9px; width: 18px; height: 18px; font-size: 11px; }
+.puce-groupe { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-right: .4rem;
+  border-radius: 50%; background: #455a64; color: #fff; font-size: 11px; font-weight: 800; vertical-align: middle; }
+
+/* ---------- Besoins à faire : une pastille par catégorie, toujours au même coin du point ---------- */
+.pastille-besoin { position: absolute; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+  width: calc(var(--taille-point) * 0.8); height: calc(var(--taille-point) * 0.8); min-width: 9px; min-height: 9px;
+  border-radius: 50%; border: 1.5px solid #fff; color: #fff; font-weight: 800; line-height: 1;
+  font-size: max(7px, calc(var(--taille-point) * 0.5)); box-shadow: 0 0 0 .5px rgba(0,0,0,.3); }
+.pastille-besoin svg { width: 72%; height: 72%; }
+.croix-soin { top: calc(var(--taille-point) * -0.45); right: calc(var(--taille-point) * -0.55); } /* soins */
+.pastille-soin { background: #1565c0; }
+.pastille-vetements { top: calc(var(--taille-point) * -0.45); left: calc(var(--taille-point) * -0.55); background: #6a1b9a; }
+.pastille-renseignements { bottom: calc(var(--taille-point) * -0.45); right: calc(var(--taille-point) * -0.55); background: #00796b;
+  font-family: Georgia, 'Times New Roman', serif; }
+/* vue de très loin : seule la croix des soins reste */
+.leaflet-container[data-taille-points=mini] .pastille-besoin:not(.croix-soin) { display: none; }
+/* dans un texte (légende, bulle d'aperçu) : taille fixe, à sa place dans la ligne */
+.pastille-besoin.pastille-texte { position: static; flex: none; width: 18px; height: 18px; font-size: 11px; }
+.legende-pastilles { display: flex; flex-wrap: wrap; gap: .2rem .8rem; }
+.ligne-pastille, .apercu-besoin { display: inline-flex; align-items: center; gap: .35rem; }
+.bloc-soin { margin: .8rem 0; padding: .6rem .8rem; border-radius: 10px; background: #e3effc; border-left: 5px solid #1565c0; color: #0d2a4d; }
+.bloc-soin.urgent { background: #fdecea; border-left-color: #c62828; color: #7f1d1d; }
+.bloc-soin h3 { font-size: .9rem; margin: 0 0 .3rem; }
+.bloc-soin p { margin: 0; }
+.groupe-formulaire { border: 0; padding: 0; margin: 1rem 0 0; }
+.groupe-formulaire > legend { font-size: 1.05rem; font-weight: 700; padding: 0; margin-bottom: .2rem; }
+
+/* ---------- Vérification de l'emplacement d'un signalement ---------- */
+.carte-confirmation {
+  position: fixed; left: .6rem; right: .6rem; bottom: calc(1.9rem + env(safe-area-inset-bottom)); z-index: 950;
+  background: var(--fond-panneau, #fff); color: inherit; border-radius: var(--rayon); padding: .8rem 1rem;
+  box-shadow: var(--ombre);
+}
+.carte-confirmation p { margin: 0 0 .3rem; }
+.titre-confirmation { font-weight: 700; font-size: 1.05rem; }
+label.inline input { flex-shrink: 0; }
+
+/* ---------- Lieu habituel (spot) ---------- */
+.etiquette.spot { background: #fff; color: #37474f; border: 2px dashed #37474f; }
+.legende .puce.spot { background: #fff !important; border: 2px dashed #37474f; box-shadow: none; }
+.choix-ajout { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: .15rem; min-height: 64px; }
+.choix-ajout small { font-weight: 400; color: inherit; opacity: .85; }
+
+/* ---------- Besoins (main courante) ---------- */
+.besoin > div:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.besoin.urgent { border-left: 4px solid var(--rouge); padding-left: .5rem; }
+.besoin button.petit { min-height: 44px; padding: .3rem .8rem; margin-top: .3rem; }
+/* fiche : chaque absence de suite, rangée sous son décompte */
+li.absence-de-suite { padding-left: 1rem; border-left: 3px solid var(--bord); }
+/* « Personne absente » en bas de la fiche : rouge vif, bien visible à côté de Passage et Besoin */
+button.absente { background: var(--rouge); box-shadow: inset 0 0 0 2px #fff, 0 0 0 2px var(--rouge); }
+button.absente:hover { background: #a61f1f; }
+/* « Marquer comme réglé » et « Personne absente » côte à côte (l'un sous l'autre si l'écran est étroit) */
+.actions-besoin { display: flex; flex-wrap: wrap; gap: .4rem; }
+.champ-besoins .details-besoin { margin: 0 0 .6rem 2rem; }
+details.facultatif { margin-top: .8rem; }
+details.facultatif > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+
+/* Boutons en haut à gauche de la carte (Légende, Filtres, Chercher) : côte à côte,
+   sur plusieurs lignes seulement s'il manque de place (grand texte, petit écran).
+   La marge de droite laisse la place aux boutons + / − et « Nord ». */
+.leaflet-top.leaflet-left { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .4rem;
+  right: 3.8rem; padding: 10px 0 0 10px; }
+.leaflet-top.leaflet-left > .legende { padding: .2rem .55rem; }
+.leaflet-top.leaflet-left > .legende summary { min-height: 37px; } /* 44 px avec la marge, comme les autres boutons */
+.leaflet-top.leaflet-left > .leaflet-control { float: none; clear: none; margin: 0; }
+
+/* ---------- Filtres de la carte ---------- */
+.controle-filtres { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; max-width: 70vw; }
+.bouton-filtres { min-height: 44px; border-radius: 10px; background: #fff; color: var(--texte); box-shadow: var(--ombre);
+  font-weight: 600; padding: .5rem .6rem; }
+.bouton-filtres.actif { background: var(--primaire); color: #fff; }
+.resume-filtres { background: rgba(255,255,255,.95); border-radius: 8px; padding: .25rem .5rem; font-size: .875rem;
+  box-shadow: var(--ombre); }
+.panneau-filtres h3 { margin: 1rem 0 .4rem; font-size: .95rem; }
+.puces-filtres { display: flex; flex-wrap: wrap; gap: .4rem; }
+.puce-filtre { position: relative; display: inline-block; margin: 0; font-weight: 500; }
+.puce-filtre input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.puce-filtre span { display: inline-flex; align-items: center; min-height: 40px; padding: .3rem .8rem; border-radius: 999px;
+  border: 2px solid var(--bord); background: #fff; font-weight: 500; cursor: pointer; }
+.puce-filtre input:checked + span { background: var(--primaire); border-color: var(--primaire); color: #fff; }
+.puce-filtre input:focus-visible + span { outline: 3px solid var(--primaire-clair); }
+/* jauge « Vus il y a moins de… » : curseur large, boutons − / + pour le cran près */
+.jauge-vus .valeur-jauge { display: block; font-weight: 700; margin-bottom: .2rem; }
+.ligne-jauge { display: flex; align-items: flex-start; gap: .5rem; }
+.ligne-jauge > button { flex: 0 0 44px; min-height: 44px; padding: 0; font-size: 1.3rem; font-weight: 700; }
+.piste-jauge { flex: 1; position: relative; padding-bottom: 1.3rem; }
+.piste-jauge input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--primaire); cursor: pointer; }
+.piste-jauge input[type=range]:focus { outline: none; }
+.piste-jauge input[type=range]:focus-visible { outline: 2px solid var(--primaire); outline-offset: 2px; }
+.reperes-jauge { position: absolute; left: 10px; right: 10px; bottom: 0; height: 1.2rem; font-size: .75rem; color: var(--texte-doux); }
+.reperes-jauge span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.reperes-jauge span:first-child { transform: none; }
+.reperes-jauge span:last-child { transform: translateX(-100%); }
+
+/* ---------- Admin : rubriques et récapitulatif ---------- */
+.regrouper { display: flex; align-items: center; gap: .5rem; margin: 0; font-weight: 600; }
+.regrouper select { width: auto; flex: 1; }
+details.rubrique { margin: .8rem 0; }
+details.rubrique > summary { cursor: pointer; padding: .5rem .2rem; min-height: 44px; display: flex; align-items: center;
+  gap: .3rem; border-bottom: 2px solid var(--bord); }
+details.recapitulatif { margin-bottom: .8rem; background: var(--carte); border: 1px solid var(--bord); border-radius: var(--rayon); padding: .4rem .7rem; }
+details.recapitulatif > summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; }
+.tableau-defilant { overflow-x: auto; }
+table.recap { border-collapse: collapse; width: 100%; font-size: .875rem; }
+table.recap th, table.recap td { padding: .35rem .4rem; border-bottom: 1px solid var(--bord); text-align: right; white-space: nowrap; }
+table.recap th:first-child, table.recap td:first-child { text-align: left; }
+table.recap tr.total td { font-weight: 700; }
+
+/* ---------- Orientation de la carte ---------- */
+.bouton-orientation { min-height: 44px; border-radius: 10px; background: #fff; color: var(--texte); box-shadow: var(--ombre);
+  font-weight: 600; padding: .4rem .7rem; }
+.bouton-orientation[data-mode=suivre] { background: var(--primaire); color: #fff; }
+
+/* ---------- Admin : main courante ---------- */
+.tableau-main-courante { max-height: 70vh; overflow: auto; border: 1px solid var(--bord); border-radius: var(--rayon); background: #fff; }
+table.main-courante { border-collapse: collapse; font-size: .875rem; min-width: 1400px; }
+table.main-courante th { position: sticky; top: 0; background: #f1f3f4; text-align: left; z-index: 1; }
+table.main-courante th, table.main-courante td { border: 1px solid var(--bord); padding: .3rem .45rem; vertical-align: top;
+  white-space: pre-wrap; max-width: 360px; }
+input.statut-main-courante { min-width: 11rem; font-size: .875rem; padding: .25rem .4rem; min-height: 40px; }
+/* proposition en attente depuis plus de 30 jours */
+.age-proposition.ancienne { font-weight: 700; color: var(--texte); }
+/* statut proposé, pas encore écrit par un administrateur */
+input.statut-main-courante.statut-auto { font-style: italic; color: var(--texte-doux); }
+.meta.absences { font-weight: 600; color: var(--texte); }
+
+/* ---------- Nouvelle version disponible ---------- */
+.bandeau-mise-a-jour { position: fixed; left: .6rem; right: .6rem; top: calc(var(--haut-entete, 56px) + .6rem); z-index: 2000;
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .6rem .8rem;
+  background: var(--anthracite); color: #fff; border-radius: var(--rayon); box-shadow: var(--ombre); }
+.bandeau-installer { flex-wrap: wrap; }
+.bandeau-installer > span:first-child { flex: 1 1 14rem; }
+.boutons-installer { display: flex; gap: .4rem; }
+.aide-installation ol { padding-left: 1.4rem; }
+.aide-installation li { margin: .5rem 0; line-height: 1.4; }
+
+/* ---------- Points de la carte (repères attachés, taille selon le zoom) ---------- */
+.leaflet-container { --taille-point: 20px; --bord-point: 3px; }
+.leaflet-container[data-taille-points=mini] { --taille-point: 9px; --bord-point: 1.5px; }
+.leaflet-container[data-taille-points=petit] { --taille-point: 13px; --bord-point: 2px; }
+.leaflet-container[data-taille-points=moyen] { --taille-point: 17px; --bord-point: 2.5px; }
+.marqueur-point { display: flex; align-items: center; justify-content: center; background: none; border: 0; }
+.point-carte { position: relative; display: block; box-sizing: border-box; width: var(--taille-point); height: var(--taille-point);
+  border-radius: 50%; border: var(--bord-point) solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 1px 3px rgba(0,0,0,.35);
+  transition: width .15s, height .15s; }
+.point-rouge { background: #c62828; width: calc(var(--taille-point) * 1.2); height: calc(var(--taille-point) * 1.2); }
+.point-vert { background: #2e7d32; }
+.point-orange { background: #e46c0a; }
+.point-gris { background: #7a828e; }
+.point-spot { background: #fff; }
+.point-carte.spot { border-style: dashed; border-color: #37474f; }
+.point-attente { background: #fff; border-style: dashed; border-color: #1e88e5; }
+.point-choisie { width: calc(var(--taille-point) + 14px); height: calc(var(--taille-point) + 14px); background: rgba(30,136,229,.2);
+  border: 3px dashed #1e88e5; box-shadow: none; }
+.point-choisie::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px;
+  border-radius: 50%; background: #1e88e5; }
+.point-surbrillance { width: 44px; height: 44px; background: none; border: 3px solid #1e88e5; box-shadow: none; }
+
+/* ---------- La rencontre : dans quel cadre (une carte par choix), puis quand ---------- */
+.choix-cadre { display: grid; gap: .5rem; }
+.choix-cadre label.inline { min-height: 52px; margin: 0; padding: .4rem .8rem; border: 2px solid var(--bord); border-radius: 10px; font-weight: 400; line-height: 1.3; cursor: pointer; }
+.choix-cadre strong { font-weight: 700; } /* le mot qui fait la différence */
+.choix-cadre label.inline:has(input:checked) { border-color: var(--primaire); background: var(--primaire-clair); }
+.bloc-personne-vue, .aide-hors-maraude { margin-top: .6rem; }
+.insecable { white-space: nowrap; } /* « vous-même ? * » jamais coupé */
+/* deux colonnes qui ne débordent jamais (les champs date et heure de l'iPhone ont une largeur minimale) */
+.bloc-quand .quand { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem; }
+.bloc-quand .quand > div { min-width: 0; }
+.bloc-quand input[type=date], .bloc-quand input[type=time] { min-width: 0; max-width: 100%; min-height: 48px; -webkit-appearance: none; appearance: none; }
+.bloc-quand label { margin-top: .3rem; }
+
+/* ---------- Mes propositions ---------- */
+.section-propositions { margin-top: 1rem; }
+.section-propositions > h3 { font-size: 1rem; margin-bottom: .2rem; }
+.proposition .resume { margin: .25rem 0; }
+.proposition .motif { color: #7f1d1d; font-weight: 600; }
+.proposition .rangee-boutons { margin-top: .4rem; }
+.proposition .rangee-boutons > button { flex: 0 1 auto; }
+.section-propositions.refusees { background: #fdecea; border-radius: 10px; padding: .6rem .8rem; }
+textarea.copie-saisie { min-height: 160px; font-size: .9rem; }
+
+/* ---------- Doublon possible à l'étape « Le point est-il au bon endroit ? » ---------- */
+.alerte-proche { background: #fff6d6; border-left: 5px solid #e0a800; color: #3d2f00; border-radius: 8px; padding: .4rem .6rem; margin: .4rem 0; }
+.alerte-proche p { margin: 0 0 .3rem; font-weight: 600; }
+.alerte-proche button { width: 100%; }
+.alerte-proche button + button { margin-top: .3rem; }
+/* fiches à moins de 100 m (personne à moins de 30 m : l'alerte jaune) */
+.alerte-proche.leger { background: #f1f4f7; border-left-color: #8a96a3; color: var(--texte); }
+.alerte-proche.leger p { font-weight: 500; }
+
+/* ---------- Admin : sauvegarde, formule gratuite ---------- */
+.rappel-sauvegarde, .alerte-relance { margin: .5rem 0; padding: .6rem .8rem; border-radius: var(--rayon); background: #fff6d6;
+  border-left: 5px solid #e0a800; color: #3d2f00; font-weight: 600; }
+.etat-sauvegarde { font-weight: 600; }
+.liste-aide { padding-left: 1.2rem; font-size: .875rem; }
+.liste-aide li { margin: .3rem 0; }
+.jauge-base { height: 12px; border-radius: 6px; background: var(--bord); overflow: hidden; margin: .3rem 0 .6rem; }
+.jauge-base > i { display: block; height: 100%; width: 0; background: var(--vert); }
+.jauge-base.pleine > i { background: var(--rouge); }
+
+/* ---------- Carte : textes lisibles, boutons de 44 px (Leaflet met 12 px et 30 px par défaut) ---------- */
+.leaflet-container { font-family: inherit; font-size: 1rem; }
+.leaflet-container .leaflet-control-attribution { font-size: .8125rem; }
+.leaflet-touch .leaflet-bar a, .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; font-size: 1.4rem; }
+
+/* ---------- Symboles en plus des couleurs (lisibles par les personnes daltoniennes) ---------- */
+.point-rouge::after, .point-vert::after { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 900; line-height: 1; font-size: calc(var(--taille-point) * .62); }
+.point-rouge::after { content: '!'; }
+.point-vert::after { content: '✓'; }
+.leaflet-container[data-taille-points=mini] .point-carte::after { content: none; }
+
+/* ---------- Plusieurs personnes au même endroit ---------- */
+.choix-voisin { width: 100%; justify-content: flex-start; text-align: left; gap: .6rem; }
+.choix-voisin .point-carte { --taille-point: 20px; --bord-point: 3px; flex: none; }
+
+/* ---------- Précision du GPS (étape « Le point est-il au bon endroit ? ») ---------- */
+.precision-gps { font-size: .9rem; }
+.precision-gps.faible { color: #7f1d1d; font-weight: 700; }
+
+/* =====================================================================
+   Mode nuit : automatique (réglage du téléphone), ou choisi dans le menu
+   ===================================================================== */
+html.nuit {
+  color-scheme: dark;
+  --fond: #121417;
+  --carte: #1d2024;
+  --texte: #ececec;
+  --texte-doux: #a9aeb5;
+  --bord: #363b42;
+  --primaire-clair: #3b2022;
+  --primaire-fonce: #ffb4b4;
+  --anthracite: #2c3036;
+  --ombre: 0 4px 18px rgba(0, 0, 0, .6);
+}
+html.nuit body { background: var(--fond); color: var(--texte); }
+html.nuit .entete, html.nuit .menu, html.nuit .panneau, html.nuit .boite, html.nuit .carte-confirmation,
+html.nuit .carte-item, html.nuit .stat, html.nuit .onglets, html.nuit .tableau-main-courante,
+html.nuit details.recapitulatif { background: var(--carte); color: var(--texte); }
+html.nuit input[type=text], html.nuit input[type=tel], html.nuit input[type=email], html.nuit input[type=password],
+html.nuit input[type=number], html.nuit input[type=search], html.nuit input[type=date], html.nuit input[type=time],
+html.nuit textarea, html.nuit select { background: #15171a; color: var(--texte); border-color: var(--bord); }
+html.nuit button:hover { background: var(--primaire-fonce); color: #1d2024; }
+html.nuit button.secondaire, html.nuit .bouton.secondaire { background: var(--primaire-clair); color: #ffc9c9; }
+html.nuit button.secondaire:hover { background: #4d2a2c; color: #fff; }
+html.nuit button.danger { background: transparent; color: #ffb4b4; border-color: #e05a5c; }
+html.nuit button.lien, html.nuit a { color: #ff9a9c; }
+html.nuit button.icone:hover, html.nuit .menu button:hover, html.nuit .menu a:hover { background: #2a2e34; }
+html.nuit .menu button, html.nuit .menu a { color: var(--texte); }
+html.nuit .panneau .fermer { background: #2a2e34; color: var(--texte); }
+html.nuit .message.info { background: #2a2e34; color: var(--texte); }
+html.nuit .message.erreur, html.nuit .alerte-urgent { background: #3d1b1b; color: #ffc9c9; }
+html.nuit .message.ok { background: #18311b; color: #bfe6c1; }
+html.nuit .rappel-rgpd, html.nuit .bloc-a-prevoir, html.nuit .bloc-a-prevoir-rappel, html.nuit .alerte-proche,
+html.nuit .rappel-sauvegarde { background: #2f2814; color: #f4e3a6; border-color: #8a6d12; }
+html.nuit .bloc-emplacement { background: #2a1b1c; }
+html.nuit .alerte-proche.leger { background: #232a31; color: var(--texte); border-color: #6c7783; }
+html.nuit .bloc-soin { background: #16283d; color: #cfe2f7; }
+html.nuit .section-propositions.refusees { background: #3d1b1b; }
+html.nuit .proposition .motif, html.nuit .precision-gps.faible { color: #ffb4b4; }
+html.nuit .etiquette.clair { background: #2a2e34; color: var(--texte); }
+html.nuit .etiquette.spot { background: #1d2024; color: #cfd8dc; border-color: #cfd8dc; }
+html.nuit table.main-courante th { background: #25292e; }
+html.nuit .choix-cadre label.inline:has(input:checked) { background: var(--primaire-clair); }
+html.nuit .puce-filtre span { background: #15171a; border-color: var(--bord); }
+html.nuit .puce-filtre input:checked + span { background: var(--primaire); border-color: var(--primaire); }
+/* carte : fond assombri par un simple filtre d'affichage (aucun autre service), commandes sombres */
+html.nuit .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.85); }
+html.nuit .leaflet-container { background: #1b1d20; }
+html.nuit .leaflet-bar a, html.nuit .legende, html.nuit .bouton-filtres, html.nuit .bouton-orientation,
+html.nuit .resume-filtres { background: #24282d; color: var(--texte); border-color: var(--bord); }
+html.nuit .bouton-filtres.actif, html.nuit .bouton-orientation[data-mode=suivre] { background: var(--primaire); color: #fff; }
+html.nuit .leaflet-container .leaflet-control-attribution { background: rgba(29, 32, 36, .85); color: #b9bec5; }
+html.nuit .leaflet-tooltip { background: #24282d; color: var(--texte); border-color: var(--bord); }
+
+/* ---------- Chercher, aide, visite guidée, lien vers une fiche ---------- */
+.lien-resultat.resultat-recherche { flex-direction: column; align-items: flex-start; gap: .1rem; min-height: 52px; }
+.section-aide { border-bottom: 1px solid var(--bord); }
+.section-aide > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.section-aide > p { margin: 0 0 .7rem; }
+.aide-formulaire { margin: 0 0 .4rem; border-bottom: 0; color: var(--texte-doux); }
+.aide-formulaire > summary { font-weight: 600; color: var(--primaire); }
+.visite .texte-visite { font-size: 1.05rem; line-height: 1.5; }
+.legende .puce.ma-position-legende { background: #1e88e5; box-shadow: 0 0 0 3px rgba(30,136,229,.3); }
+input.lien-fiche { margin-top: .5rem; font-size: .9rem; }
+html.nuit .aide-formulaire > summary { color: #ff9a9c; }
+
+/* ---------- Admin : validation groupée, refus motivé, relances ---------- */
+.entete-proposition { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+.entete-proposition .titre { flex: 1; min-width: 0; }
+label.inline.choix-lot { margin: -.3rem -.3rem 0 0; padding: 0 .3rem; min-height: 44px; font-size: .875rem; font-weight: 600;
+  color: var(--texte-doux); white-space: nowrap; cursor: pointer; }
+.carte-item.coche { outline: 3px solid var(--vert); }
+.lot-simples { margin-bottom: .8rem; }
+.lot-simples button { width: 100%; }
+.barre-selection { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+  margin: 0 -.8rem -.8rem; padding: .6rem .8rem calc(.6rem + env(safe-area-inset-bottom)); background: var(--carte);
+  border-top: 2px solid var(--vert); box-shadow: 0 -4px 12px rgba(0, 0, 0, .12); }
+.barre-selection[hidden] { display: none; }
+.barre-selection span { flex: 1 1 100%; font-weight: 700; }
+.barre-selection button { flex: 1 1 auto; }
+.zone-refus { margin-top: .7rem; padding: .6rem; border: 2px solid var(--primaire); border-radius: var(--rayon); }
+.zone-refus .titre-refus { margin-top: 0; font-weight: 600; }
+.motifs-refus { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .5rem; }
+button.puce-motif { background: var(--carte); color: var(--texte); border: 2px solid var(--bord); border-radius: 999px;
+  padding: .35rem .8rem; font-weight: 500; font-size: .9rem; }
+button.puce-motif:hover { background: var(--primaire-clair); color: var(--texte); }
+button.puce-motif[aria-pressed=true] { border-color: var(--primaire); background: var(--primaire-clair); color: var(--primaire-fonce); font-weight: 700; }
+.carte-item.en-retard { border-left: 5px solid #e0a800; }
+.relance { display: inline-block; margin-top: .3rem; padding: .15rem .55rem; border-radius: 999px; background: #e0a800; color: #1d1d1d;
+  font-weight: 700; font-size: .875rem; }
+
+/* ---------- Admin : main courante (période, recherche, tri, fiches) ---------- */
+.reglages-main-courante { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; margin-bottom: .6rem; }
+.ligne-reglages { display: flex; gap: .5rem; align-items: center; }
+.ligne-reglages .regrouper { flex: 1 1 0; min-width: 0; }
+.ligne-reglages .regrouper select { min-width: 0; }
+.ligne-reglages > button, .ligne-reglages > .choix-vue { flex: 0 0 auto; white-space: nowrap; }
+.choix-vue { display: inline-flex; border: 2px solid var(--primaire); border-radius: 10px; overflow: hidden; }
+.choix-vue button { border-radius: 0; background: var(--carte); color: var(--primaire); padding: .4rem .6rem; }
+.choix-vue button[aria-pressed=true] { background: var(--primaire); color: #fff; }
+.dates-main-courante { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.dates-main-courante[hidden] { display: none; }
+.dates-main-courante label { margin: 0; }
+table.main-courante th { padding: 0; }
+button.tri-colonne { width: 100%; justify-content: flex-start; background: none; color: inherit; border-radius: 0; min-height: 40px;
+  padding: .3rem .45rem; font-weight: 700; text-align: left; }
+button.tri-colonne:hover { background: rgba(0, 0, 0, .06); }
+th[aria-sort=ascending] button.tri-colonne::after { content: ' ▲'; }
+th[aria-sort=descending] button.tri-colonne::after { content: ' ▼'; }
+.fiche-main-courante .champ-fiche { margin-top: .25rem; overflow-wrap: anywhere; }
+.fiche-main-courante .libelle { color: var(--texte-doux); font-weight: 600; }
+.fiche-main-courante .statut-fiche { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin-top: .5rem; }
+.fiche-main-courante input.statut-main-courante { flex: 1; min-width: 10rem; }
+html.nuit .barre-selection { background: var(--carte); }
+html.nuit button.puce-motif { background: #15171a; color: var(--texte); border-color: var(--bord); }
+html.nuit button.puce-motif[aria-pressed=true] { background: var(--primaire-clair); color: #ffc9c9; border-color: #e05a5c; }
+html.nuit .alerte-relance { background: #2f2814; color: #f4e3a6; border-color: #8a6d12; }
+html.nuit .choix-vue button { background: #15171a; color: #ff9a9c; }
+html.nuit .choix-vue button[aria-pressed=true] { background: var(--primaire); color: #fff; }
+html.nuit button.tri-colonne:hover { background: rgba(255, 255, 255, .08); }
+html.nuit #btn-carte[aria-pressed=true] { background: var(--primaire-clair); }
+
+/* « Autour de moi » et itinéraire du soir */
+.liste-autour > li, .etapes-itineraire > li { display: flex; align-items: center; gap: .4rem; padding: .25rem 0; }
+.choix-etape { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: 0; flex: none; }
+.choix-etape input { width: 24px; height: 24px; margin: 0; }
+button.lien-autour { flex: 1 1 auto; min-width: 0; min-height: 52px; justify-content: flex-start; text-align: left; gap: .6rem;
+  background: none; color: var(--texte); padding: .3rem .4rem; }
+button.lien-autour:hover { background: var(--primaire-clair); }
+.lien-autour .point-carte { --taille-point: 18px; --bord-point: 3px; flex: none; }
+.nom-autour { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.nom-autour strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nom-autour small { color: var(--texte-doux); }
+.distance-autour { flex: none; display: flex; flex-direction: column; align-items: center; font-size: .9rem; font-weight: 600; }
+.fleche { display: inline-block; font-size: 1.4rem; line-height: 1; color: var(--primaire); transition: transform .2s; }
+.etapes-itineraire { counter-reset: etape; }
+.etapes-itineraire > li::before { counter-increment: etape; content: counter(etape); flex: none; width: 1.6rem; height: 1.6rem;
+  border-radius: 50%; background: var(--primaire); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.etapes-itineraire button.petit { min-height: 44px; min-width: 44px; padding: 0; flex: none; }
+.barre-itineraire { position: sticky; bottom: 0; display: flex; align-items: center; gap: .5rem; margin-top: .6rem;
+  padding: .5rem 0 0; background: var(--carte); border-top: 1px solid var(--bord); }
+.barre-itineraire > span { flex: 1 1 auto; font-size: .95rem; }
+.barre-itineraire button { flex: none; }
+.liens-itineraire a.bouton { justify-content: flex-start; min-height: 52px; }
+
+/* Consignes du soir (bandeau tant qu'elles ne sont pas lues) */
+/* en bas, au-dessus des boutons « Ma position / Autour / Ajouter » : Légende, Filtres et Chercher restent libres */
+.bandeau-consignes { top: auto; bottom: calc(5.4rem + env(safe-area-inset-bottom));
+  background: #fff8e1; color: var(--texte); border-left: 6px solid #f9a825; max-height: 40vh; overflow-y: auto; }
+.bandeau-consignes p { margin: .35rem 0 0; font-size: 1rem; }
+.bandeau-consignes .rangee-boutons > button { flex: 0 1 auto; min-width: 120px; }
+
+/* Passage express */
+.boutons-express { display: flex; flex-wrap: wrap; gap: .5rem; }
+.boutons-express > button { flex: 1 1 45%; min-height: 52px; font-size: 1rem; }
+
+/* Admin, onglet Soirée */
+.formulaire-soiree { margin-top: .8rem; padding-top: .6rem; border-top: 1px dashed var(--bord); }
+.formulaire-soiree textarea, .formulaire-soiree input[type=text] { width: 100%; }
+.formulaire-soiree > button { margin-top: .6rem; }
+.formulaire-soiree fieldset[disabled] { opacity: .5; }
+.consigne-admin .rangee-boutons > button { flex: 0 1 auto; }
+.kit-admin { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.kit-admin > button { flex: none; }
+html.nuit .bandeau-consignes { background: #3b3315; color: var(--texte); }
+
+/* Admin, À faire : suivi d'un besoin */
+.resume-suivi { margin-top: .4rem; padding: .35rem .6rem; border-left: 3px solid var(--bleu-attente); background: var(--primaire-clair);
+  border-radius: 0 8px 8px 0; font-size: .95rem; }
+.resume-suivi .depassee { color: var(--rouge); font-weight: 700; }
+details.volet-suivi { margin-top: .6rem; }
+details.volet-suivi > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; color: var(--primaire); }
+details.volet-suivi select, details.volet-suivi input[type=date], details.volet-suivi textarea { width: 100%; }
+details.volet-suivi > button { margin-top: .5rem; }
+details.volet-suivi h4 { margin: .8rem 0 .3rem; }
+.commentaires-suivi > li { padding: .3rem 0; border-bottom: 1px solid var(--bord); }
+.option-transmise label.inline { align-items: flex-start; font-weight: 600; }
+html.nuit .resume-suivi { background: #23262b; }
+html.nuit details.volet-suivi > summary { color: #ff9a9c; }
+
+/* Admin : corriger une proposition avant de la valider */
+.zone-correction { margin-top: .7rem; padding: .6rem; border: 2px solid var(--bleu-attente); border-radius: var(--rayon); }
+.formulaire-correction textarea, .formulaire-correction input[type=text] { width: 100%; }
+.formulaire-correction fieldset { margin-top: .6rem; }
+details.mention-correction { margin: .5rem 0; }
+details.mention-correction > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--bleu-attente); }
+html.nuit details.mention-correction > summary { color: #9ecbff; }
+
+/* Admin, main courante : ancienne main courante (Google Sheet importé) */
+tr.ligne-archive td { background: #f6f7f9; color: var(--texte-doux); }
+.fiche-main-courante.ligne-archive { background: #f6f7f9; }
+.statut-archive { white-space: nowrap; }
+details.bloc-archive, details.anciens-signalements { margin-top: 1rem; }
+details.bloc-archive > summary, details.anciens-signalements > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+details.bloc-archive input[type=file] { width: 100%; margin: .3rem 0 .6rem; }
+html.nuit tr.ligne-archive td, html.nuit .fiche-main-courante.ligne-archive { background: #202327; }
+
+/* Admin, Comptes : rôles, bénévoles de confiance, invitations par lien */
+details.bloc-invitations > summary, details.aide-roles > summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.formulaire-invitation input[type=text], .formulaire-invitation select { width: 100%; }
+.formulaire-invitation > button { margin-top: .6rem; }
+.lien-invitation { margin-top: .7rem; }
+.lien-invitation input { width: 100%; font-size: .875rem; margin: .4rem 0; }
+.liste-invitations .ligne-invitation { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.liste-invitations .meta { font-size: .875rem; color: var(--texte-doux); margin-top: .2rem; }
+.actions-compte { margin-top: .5rem; align-items: center; }
+.actions-compte .case-confiance { flex: 1 1 14rem; }
+button.petit { min-height: 44px; padding: .3rem .8rem; }
+
+/* Admin, Paramètres */
+.rubrique-parametre h3 { margin-top: 0; }
+.champs-parametre label, .champs-parametre .ligne-duree { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem; margin: .5rem 0; font-weight: 400; }
+.champ-nombre select { width: auto; min-height: 44px; }
+.champ-nombre input { width: 6rem; }
+.puce-couleur { display: inline-block; width: 1rem; height: 1rem; border-radius: 50%; }
+.puce-couleur.vert { background: var(--vert); }
+.puce-couleur.orange { background: var(--orange); }
+.liste-dons-parametre { list-style: none; padding: 0; margin: .4rem 0; }
+.liste-dons-parametre li { display: flex; align-items: center; gap: .5rem; margin: .3rem 0; }
+.liste-dons-parametre li input[type=text] { flex: 1; min-width: 0; }
+.ajout-don { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .5rem 0; }
+.ajout-don input { flex: 1 1 10rem; }
+.rubrique-parametre textarea { width: 100%; }
+.pile-cases { display: grid; gap: .4rem; }
+.case-fonction { align-items: flex-start; }
+.case-fonction small { display: block; font-weight: 400; }
+
+/* ---------------------------------------------------------------------
+   Bilan (tableau de bord) : une seule série par barre, la valeur au bout
+   --------------------------------------------------------------------- */
+:root { --barre: #3f6fb0; }
+html.nuit { --barre: #5b8fd9; }
+.bilan-periode select { flex: 1 1 12rem; }
+.bilan-dates { display: flex; gap: .5rem; flex-wrap: wrap; margin: .3rem 0; }
+.bilan-dates label { flex: 1 1 9rem; }
+.bilan-resultat h3 { margin: 1.1rem 0 .4rem; }
+.stat .detail { font-size: .8rem; color: var(--texte-doux); margin-top: .15rem; }
+table.recap.bilan th[scope=row] { font-weight: 600; text-align: left; }
+table.recap.bilan tfoot th, table.recap.bilan tfoot td { font-weight: 700; border-bottom: 0; }
+.barre-valeur { display: inline-flex; align-items: center; gap: .35rem; justify-content: flex-start; width: 100%; min-width: 7rem; }
+.barre-valeur .barre { display: block; height: 14px; width: calc(var(--part) * .75); max-width: 75%; background: var(--barre);
+  border-radius: 0 4px 4px 0; flex: none; }
+.barre-valeur .valeur { font-variant-numeric: tabular-nums; }
+table.recap.bilan td:has(.barre-valeur), table.recap.bilan th.col-barre { text-align: left; }
+.rapport-activite { margin-top: 1.2rem; }
+
+/* Chronologie d'une personne et journal des modifications */
+ol.chronologie { list-style: none; margin: .3rem 0 0; padding: 0 0 0 .9rem; border-left: 2px solid var(--bord); }
+ol.chronologie > li { position: relative; padding: .4rem 0 .5rem .2rem; }
+ol.chronologie > li::before { content: ''; position: absolute; left: calc(-.9rem - 5px); top: .75rem; width: 8px; height: 8px;
+  border-radius: 50%; background: var(--texte-doux); }
+ol.chronologie > li.vide::before, ol.chronologie > li.plus::before { display: none; }
+ol.chronologie small { font-size: .8rem; }
+
+/* Fusion de deux fiches */
+details.bloc-fusion { margin: .8rem 0; border: 1px solid var(--bord); border-radius: var(--rayon); padding: .3rem .7rem; }
+details.bloc-fusion > summary, details.bloc-donnees > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center;
+  font-weight: 600; }
+.candidats-fusion { margin-top: .5rem; }
+.candidat-fusion, .ligne-corbeille { display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+  padding: .5rem 0; border-bottom: 1px solid var(--bord); flex-wrap: wrap; }
+.candidat-fusion > div:first-child, .ligne-corbeille > div:first-child { flex: 1 1 12rem; min-width: 0; }
+.candidat-fusion .meta, .ligne-corbeille .meta { font-size: .85rem; color: var(--texte-doux); }
+.candidat-fusion button, .ligne-corbeille button { min-height: 44px; padding: .3rem .8rem; }
+.ligne-corbeille .rangee-boutons { margin-top: 0; flex: 1 1 14rem; }
+details.bloc-donnees .barre-recherche { margin: .4rem 0; }
+.erreurs-appareils strong { overflow-wrap: anywhere; font-weight: 600; }
+/* Comptes (admin) : corriger le prénom et le nom */
+.corriger-nom { margin-top: .5rem; }
+.corriger-nom summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.formulaire-nom .rangee-boutons { margin-top: .5rem; }
+
+/* « Mes propositions » : une rubrique par soirée */
+.liste > li.titre-soiree { border-bottom: 0; padding: .9rem 0 .15rem; }
+.liste > li.titre-soiree h4 { margin: 0; font-size: .95rem; color: var(--texte-doux); }
+.liste > li.afficher-plus { border-bottom: 0; padding-top: .8rem; }
+/* « À apporter ce soir » */
+.liste-a-apporter > li > .liste > li { border-bottom: 0; padding: .3rem 0; }
+/* doublon probable (moins de 50 m, pas de sexe différent) : mis en avant */
+.message.doublons.probable { border-left: 5px solid #e0a800; }
+button.probable { font-weight: 700; }
+/* admin : « Déplacer « Mme Rose » : touchez le nouvel emplacement » */
+/* en bas : les boutons de zoom de la carte restent utilisables */
+.bandeau-deplacement { z-index: 1200; top: auto; bottom: calc(1rem + env(safe-area-inset-bottom)); }
+
+/* Zones de maraude (« Arrondissements mis en évidence ») : une couleur par maraude,
+   plus claire de nuit (fond de carte sombre) */
+.puce-maraude { display: inline-block; flex: none; width: .95rem; height: .95rem; border-radius: 50%; border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.25); vertical-align: -2px; margin-right: .35rem; }
+.puce-m1 { background: #1565c0; } .puce-m2 { background: #7b1fa2; } .puce-m3 { background: #00838f; } .puce-m4 { background: #6d4c41; }
+html.nuit .puce-m1, html.nuit path.zone-m1 { background: #64b5f6; stroke: #64b5f6; }
+html.nuit .puce-m2, html.nuit path.zone-m2 { background: #ce93d8; stroke: #ce93d8; }
+html.nuit .puce-m3, html.nuit path.zone-m3 { background: #4dd0e1; stroke: #4dd0e1; }
+html.nuit .puce-m4, html.nuit path.zone-m4 { background: #bcaaa4; stroke: #bcaaa4; }
+.legende .trait-zone { display: inline-block; width: 18px; margin-right: .35rem; vertical-align: middle; border-top: 3px solid #1565c0; }
+html.nuit .legende .trait-zone { border-top-color: #64b5f6; }
+.bandeau-zones .zone-ligne { display: flex; gap: .45rem; align-items: flex-start; margin-top: .45rem; line-height: 1.3; }
+.bandeau-zones .zone-ligne .puce-maraude { margin: .2rem 0 0; }
+.bandeau-zones small.a-voir { display: block; font-size: .9rem; margin-top: .1rem; }
+.maraude-du-soir { margin-top: 1rem; }
+.maraude-du-soir h3 { display: flex; align-items: center; margin: 0; }
+.maraude-du-soir > p.doux { margin: .2rem 0 .3rem; }
+.maraude-du-soir .lien-resultat { flex-direction: column; align-items: flex-start; gap: .1rem; min-height: 52px; }
+/* Admin, Paramètres : maraudes du soir et leurs arrondissements */
+.maraude-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; margin: .45rem 0; }
+.maraude-ligne input[name=nom] { flex: 1 1 9rem; min-width: 0; }
+.maraude-ligne .heure-maraude { display: flex; align-items: center; gap: .3rem; font-weight: 400; margin: 0; }
+.maraude-ligne input[type=time], .ligne-heures input[type=time] { width: 7.5rem; }
+.ligne-heures { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .5rem 0; }
+table.semaine { width: 100%; border-collapse: collapse; margin: .4rem 0; font-size: .95rem; }
+table.semaine th, table.semaine td { border-bottom: 1px solid var(--bord); padding: .4rem .3rem; text-align: left; vertical-align: top; }
+table.semaine thead th small { display: block; font-weight: 400; }
+table.semaine td:last-child { text-align: right; }
+.puces-zones { display: inline-flex; flex-wrap: wrap; gap: .2rem; }
+.puce-zone { display: inline-block; padding: .1rem .45rem; border-radius: 999px; color: #fff; font-size: .85rem; font-weight: 600; }
+html.nuit .puce-zone { color: #15171a; }
+.edition-jour { border: 1px solid var(--bord); border-radius: 10px; padding: .6rem .7rem; margin: .5rem 0; background: var(--fond); }
+.grille-maraude > p { margin: .6rem 0 .3rem; }
+.grille-zones { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.4rem, 1fr)); gap: .35rem; }
+.grille-zones button { min-height: 44px; padding: 0; font-size: .95rem; }
+.grille-zones button[aria-pressed=true] { color: #fff; }
+.grille-zones button.zone-m1[aria-pressed=true] { background: #1565c0; }
+.grille-zones button.zone-m2[aria-pressed=true] { background: #7b1fa2; }
+.grille-zones button.zone-m3[aria-pressed=true] { background: #00838f; }
+.grille-zones button.zone-m4[aria-pressed=true] { background: #6d4c41; }
+/* case « Tourne » du planning de la semaine ; jour sans maraude grisé */
+.semaine .case-tourne { display: flex; align-items: center; gap: .3rem; min-height: 44px; margin: 0; font-weight: 600; }
+.semaine .case-tourne input { width: 1.3rem; height: 1.3rem; margin: 0; }
+.semaine td.ne-tourne-pas { opacity: .6; }
+.liste-exceptions h4 { margin: 1rem 0 .2rem; }
+.exceptions-maraude { border-left: 4px solid var(--bord); padding: .1rem 0 .1rem .7rem; margin: .8rem 0; }
+.exceptions-maraude.bord-m1 { border-left-color: #1565c0; } .exceptions-maraude.bord-m2 { border-left-color: #7b1fa2; }
+.exceptions-maraude.bord-m3 { border-left-color: #00838f; } .exceptions-maraude.bord-m4 { border-left-color: #6d4c41; }
+.exceptions-maraude h5 { display: flex; align-items: center; margin: .2rem 0 .3rem; font-size: 1rem; }
+.exceptions-maraude h5 small { font-weight: 400; margin-left: .4rem; }
+/* une ligne par soirée : date et arrondissements à gauche, boutons à droite */
+.exceptions-maraude .exception-zone { display: flex; align-items: center; gap: .6rem; padding: .35rem 0; }
+.exceptions-maraude .exception-texte { flex: 1 1 auto; min-width: 0; }
+.exceptions-maraude .exception-texte > div { display: flex; flex-wrap: wrap; align-items: center; margin-top: .15rem; }
+.exceptions-maraude .exception-zone > .rangee-boutons { margin: 0; flex: none; flex-wrap: nowrap; }
+.exceptions-maraude .exception-zone > .rangee-boutons > button { flex: none; }
+.ajout-exception input[type=date] { width: auto; flex: 0 1 12rem; }
+.ajout-exception { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .5rem 0; }
+.ajout-exception label { margin: 0; }
+/* Admin : signalement corrigé après validation */
+.mention-corrigee { display: block; margin-top: .2rem; color: #8a5a00; font-size: .8rem; font-weight: 600; }
+html.nuit .mention-corrigee { color: #f4e3a6; }
+.main-courante td .corriger-ligne, .main-courante td .supprimer-ligne { display: block; margin-top: .3rem; min-height: 36px;
+  padding: .15rem .5rem; font-size: .85rem; }
+.fiche-main-courante .actions-fiche-mc { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.formulaire-suppression-ligne .resume-ligne { margin: .6rem 0; }
+.formulaire-suppression-ligne .choix-suppression { align-items: flex-start; margin: .5rem 0; line-height: 1.35; }
+.formulaire-suppression-ligne .choix-suppression input { margin-top: .2rem; }
+/* Besoin réglé : lors de quel passage (admin) ; réglé lors d'une rencontre ? (carte, administrateur) */
+.formulaire-reglement .resume-ligne { margin: .6rem 0; }
+.formulaire-reglement .choix-reglement { align-items: flex-start; margin: .5rem 0; line-height: 1.35; }
+.formulaire-reglement .choix-reglement input { margin-top: .2rem; }
+.panneau-reglement .question-reglement { font-weight: 700; margin-top: 1rem; }
+.panneau-reglement .boutons-reglement { display: flex; flex-direction: column; gap: .6rem; }
+.panneau-reglement .boutons-reglement button { width: 100%; min-height: 48px; }
+.formulaire-correction-validee .ligne-date-heure { display: flex; gap: .5rem; flex-wrap: wrap; }
+.formulaire-correction-validee .ligne-date-heure input { flex: 1 1 9rem; }
+.formulaire-correction-validee .besoin-corrige select, .formulaire-correction-validee .besoin-corrige textarea { width: 100%; }
+.formulaire-correction-validee .case-report { margin-top: 1rem; align-items: flex-start; }
+
+/* « 👤 Qui et quand » (administrateurs) : à côté de « Signalé par » / « par X » */
+button.qui-et-quand { margin: .3rem .5rem 0 0; font-size: .85rem; }
+.liste li > button.qui-et-quand, .besoin > button.qui-et-quand { display: block; }
+.cellule-auteur button.qui-et-quand { white-space: nowrap; }
+
+/* ✎ Modifier un passage ou un besoin (administrateur, carte) : à droite de la ligne */
+button.bouton-modifier { float: right; min-width: 44px; margin: 0 0 .3rem .5rem; padding: .2rem .5rem; font-size: 1.1rem; }
+
+/* Colonnes ajoutées à la main courante (Paramètres) : questions des formulaires, réponses sur les fiches */
+.champs-colonnes .champ-colonne { margin: .5rem 0; }
+.champs-colonnes fieldset.champ-colonne { margin: .6rem 0; }
+.champs-colonnes .champ-colonne > small.aide { display: block; margin: -.1rem 0 .25rem; }
+.bloc-colonnes { list-style: none; padding: 0; margin: .4rem 0; }
+.bloc-colonnes li { margin: .15rem 0; }
+.titres-colonnes { display: grid; gap: .4rem; }
+.titres-colonnes .titre-colonne { display: grid; gap: .15rem; font-weight: 400; margin: 0; }
+.colonne-ajoutee label { display: block; margin: .35rem 0; }
+.colonne-ajoutee label.inline { display: flex; }
+.colonne-ajoutee input[type=text], .colonne-ajoutee select, .colonne-ajoutee textarea { width: 100%; }
+
+/* Équipier : grand bandeau « envoyé au chef » (jusqu'à « OK ») ; chef : saisies de ses équipiers à valider */
+.bandeau-envoye { z-index: 1200; background: #1b5e20; color: #fff; border: 3px solid #a5d6a7; font-size: 1.1rem; padding: 1rem 1.1rem; }
+.bandeau-envoye .titre-envoye { display: block; font-size: 1.35rem; margin-bottom: .3rem; }
+.bandeau-envoye p { margin: .4rem 0 0; }
+.bandeau-envoye .doux { color: #e8f5e9; }
+.bandeau-envoye .rangee-boutons > button { background: #fff; color: #1b5e20; font-weight: 700; }
+.bandeau-chef { background: #e3f2fd; color: var(--texte); border-left: 6px solid #1565c0; }
+.bandeau-chef p { margin: .35rem 0 0; }
+html.nuit .bandeau-chef { background: #13263b; }
+.champ-chef { margin-top: .8rem; padding: .6rem .7rem; border-left: 4px solid #1565c0; background: var(--primaire-clair); border-radius: 0 8px 8px 0; }
+.champ-chef select { width: 100%; }
+.accueil-equipier .accueil-point h3 { margin: 1rem 0 .2rem; }
+.accueil-equipier .accueil-point p { margin: .3rem 0; }
+.bandeau-zones .texte-equipier { font-size: .95rem; }
+
+/* Planning des maraudes (admin) : l'application Google à part, dans un cadre plein écran */
+.ecran-planning { position: fixed; inset: 0; z-index: 1800; display: flex; flex-direction: column; background: var(--fond); }
+.barre-planning { display: flex; align-items: center; gap: .3rem; flex: none; min-height: var(--haut-entete);
+  padding: env(safe-area-inset-top) .4rem 0 .7rem; background: var(--carte); border-bottom: 3px solid var(--primaire); }
+.barre-planning h2 { flex: 1; font-size: 1.05rem; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barre-planning a.bouton { min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; text-decoration: none; }
+.ecran-planning iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+.formulaire-planning { padding: 1rem; max-width: 40rem; overflow-y: auto; }
