@@ -1,0 +1,23 @@
+Licence du code de ce site
+==========================
+
+Le code de ce site (pages, styles et scripts) est distribué sous licence libre
+GNU General Public License, version 3 (GPL-3.0) : vous pouvez le réutiliser et le
+modifier, à condition de redistribuer vos versions sous la même licence.
+Texte complet de la licence : vendor/leaflet-rotate/LICENSE
+(ou https://www.gnu.org/licenses/gpl-3.0.html).
+
+Cette licence concerne uniquement le code. Elle ne donne aucun droit ni aucun
+accès aux données de l'association, qui ne se trouvent pas dans ces fichiers.
+
+Bibliothèques incluses, chacune sous sa propre licence :
+- Leaflet (vendor/leaflet) : licence BSD 2-Clause ;
+- supabase-js (vendor/supabase) : licence MIT ;
+- leaflet-rotate (vendor/leaflet-rotate) : licence GPL-3.0 ;
+- Leaflet.markercluster (vendor/leaflet.markercluster) : licence MIT.
+
+Données incluses :
+- Contours des arrondissements de Paris et des départements 92, 93, 94
+  (js/contours.js, zones de maraude entourées sur la carte) : IGN – Admin Express,
+  obtenus par l'API Géo (geo.api.gouv.fr) en décembre 2026, simplifiés ;
+  Licence Ouverte 2.0 (https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
